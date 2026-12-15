@@ -105,9 +105,9 @@
     var buildUrl  = "Build";
     var loaderUrl = buildUrl + "/b23dd96997961653e2825455633aac82.loader.js";
     var config = {
-      dataUrl: buildUrl + "/d9a9413fabaf2bfc072133601a441173.data.unityweb",
-      frameworkUrl: buildUrl + "/fce7d741198524ee5ea7f3480c24bd56.framework.js.unityweb",
-      codeUrl: buildUrl + "/7ac88741a69776e63a3b000a386b9372.wasm.unityweb",
+      dataUrl: buildUrl + "/f30c3460bbe539162beb677dfa533ede.data.unityweb",
+      frameworkUrl: buildUrl + "/0dc99977007ffd3282428212c111341d.framework.js.unityweb",
+      codeUrl: buildUrl + "/4d415b53cb92a28683782cf5d15b0f28.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "Fungus_real_Final",
@@ -129,5 +129,180 @@
     };
     document.body.appendChild(script);
   </script>
+<script>
+window.HELP_CFG = {
+  endpoint: "https://script.google.com/macros/s/AKfycbwsarji-U191NVlSpzaggVlMxlShNEe0Hd6F_SACKMfgLBUiI_SSAM2on-jVhrg9XD8Tg/exec",
+  page: "시뮬레이션",
+  steps: ["잘 모르겠음", "불러오는 화면",
+          "시나리오 1 입원 등록 – 형성평가", "시나리오 1 입원 등록 – 심화학습",
+          "시나리오 2 진단 및 검사 – 형성평가", "시나리오 2 진단 및 검사 – 심화학습",
+          "시나리오 3 처치 및 간호중재 – 형성평가", "시나리오 3 처치 및 간호중재 – 심화학습",
+          "시나리오 4 퇴원 – 형성평가", "시나리오 4 퇴원 – 심화학습",
+          "보정학습 (마이크로러닝 재학습·재평가)"],
+  getSid: function(){ return new URLSearchParams(location.search).get("sid") || ""; },
+  btnPos: { left:"10px", top:"10px" },
+  onReady: function(b){ b.classList.add("mini"); }
+};
+</script>
+<!-- ===================== 연구자에게 문의 (공통) ===================== -->
+<style>
+#helpBtn{position:fixed;z-index:9000;display:inline-flex;align-items:center;gap:7px;
+  padding:9px 15px 9px 12px;border:none;border-radius:999px;cursor:pointer;
+  background:#00295C;color:#fff;font:700 14px/1 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;
+  box-shadow:0 4px 14px rgba(0,26,59,.3);}
+#helpBtn svg{width:17px;height:17px}
+#helpBtn:hover{background:#1B5AA0}
+#helpBtn.inbar{position:static;padding:6px 12px 6px 10px;font-size:13px;background:rgba(255,255,255,.14);box-shadow:none;flex-shrink:0}
+#helpBtn.inbar:hover{background:rgba(255,255,255,.26)}
+#helpBtn.inbar svg{width:15px;height:15px}
+#helpBtn.mini{padding:7px 12px 7px 10px;font-size:12.5px;opacity:.88}
+@media (max-width:600px){#helpBtn.inbar .htxt{display:none}#helpBtn.inbar{padding:6px 8px}}
+#helpDim{position:fixed;inset:0;z-index:9001;display:none;align-items:center;justify-content:center;
+  background:rgba(0,20,45,.55);padding:16px;}
+#helpDim.show{display:flex}
+#helpBox{width:100%;max-width:440px;max-height:100%;overflow:auto;background:#fff;border-radius:12px;
+  padding:22px 22px 18px;color:#0E2340;box-shadow:0 12px 40px rgba(0,0,0,.3);
+  font:15px/1.6 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;word-break:keep-all;}
+#helpBox h3{margin:0 0 4px;font-size:18px;font-weight:800}
+#helpBox .hsub{margin:0 0 16px;font-size:13.5px;color:#5A7292}
+#helpBox label{display:block;margin:12px 0 6px;font-size:13.5px;font-weight:700;color:#003876}
+#helpBox input,#helpBox select,#helpBox textarea{width:100%;box-sizing:border-box;font:inherit;
+  border:1.5px solid #DCE5EF;border-radius:6px;padding:9px 11px;background:#FCFDFE;color:#0E2340}
+#helpBox textarea{min-height:84px;resize:vertical}
+#helpBox input:focus,#helpBox select:focus,#helpBox textarea:focus{outline:none;border-color:#1B5AA0}
+#helpBox .hrow{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+#helpBox .hbtn{border:none;border-radius:6px;padding:10px 18px;font:700 14.5px/1 inherit;cursor:pointer}
+#helpBox .hbtn.ghost{background:#EEF3FA;color:#003876}
+#helpBox .hbtn.go{background:#1B5AA0;color:#fff}
+#helpBox .hbtn:disabled{background:#B8C6D6;cursor:default}
+#helpBox .hmsg{margin:10px 0 0;font-size:13.5px;min-height:1.2em}
+#helpBox .hmsg.err{color:#9E3229}
+#helpBox .hdone{text-align:center;padding:8px 0 4px}
+#helpBox .hdone b{display:block;font-size:17px;margin-bottom:6px;color:#186B4E}
+</style>
+
+<button id="helpBtn" type="button" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+  <span class="htxt">연구자에게 문의</span>
+</button>
+
+<div id="helpDim" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div id="helpBox"></div>
+</div>
+
+<script>
+(function(){
+  var H = window.HELP_CFG || {};
+  var ENDPOINT = H.endpoint;
+  var btn = document.getElementById("helpBtn");
+  var dim = document.getElementById("helpDim");
+  var box = document.getElementById("helpBox");
+
+  if (H.btnPos) for (var k in H.btnPos) btn.style[k] = H.btnPos[k];
+  else { btn.style.right = "18px"; btn.style.bottom = "18px"; }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  function device(){
+    var ua = navigator.userAgent;
+    var touch = navigator.maxTouchPoints > 1;
+    var big = Math.min(screen.width, screen.height) >= 600;
+    var kind = /iPad/.test(ua) || (/Macintosh/.test(ua) && touch) ? "태블릿"
+             : /Mobi|iPhone|Android.+Mobile/.test(ua) ? "휴대폰"
+             : /Android/.test(ua) || (touch && big) ? "태블릿" : "PC";
+    var br = /Edg\//.test(ua) ? "엣지" : /SamsungBrowser/.test(ua) ? "삼성 인터넷"
+           : /Whale/.test(ua) ? "웨일" : /CriOS|Chrome/.test(ua) ? "크롬"
+           : /Safari/.test(ua) ? "사파리" : /Firefox/.test(ua) ? "파이어폭스" : "기타";
+    return kind + " · " + br + " · 화면 " + window.innerWidth + "×" + window.innerHeight;
+  }
+
+  function open(){
+    var sid = (H.getSid && H.getSid()) || "";
+    var steps = H.steps || [];
+    var cur = (H.getStep && H.getStep()) || "";
+    box.innerHTML =
+      '<h3 id="helpTitle">연구자에게 문의</h3>' +
+      '<p class="hsub">보내기를 누르면 연구자에게 바로 전달됩니다.</p>' +
+      '<label for="hSid">연구 대상자 코드</label>' +
+      '<input id="hSid" maxlength="4" placeholder="예: S07" value="' + esc(sid) + '">' +
+      (steps.length > 1
+        ? '<label for="hStep">문제가 생긴 곳</label><select id="hStep">' +
+          steps.map(function(s){ return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join("") +
+          '</select>'
+        : '') +
+      '<label for="hMsg">어떤 문제가 있나요?</label>' +
+      '<textarea id="hMsg" placeholder="예: 선택지를 눌러도 다음으로 넘어가지 않습니다"></textarea>' +
+      '<p class="hmsg" id="hNote"></p>' +
+      '<div class="hrow"><button class="hbtn ghost" id="hCancel" type="button">닫기</button>' +
+      '<button class="hbtn go" id="hSend" type="button">보내기</button></div>';
+    dim.classList.add("show");
+    document.getElementById("hCancel").onclick = close;
+    document.getElementById("hSend").onclick = send;
+    document.getElementById("hSid").oninput = function(e){ e.target.value = e.target.value.toUpperCase().replace(/\s/g,""); };
+    setTimeout(function(){ document.getElementById(sid ? "hMsg" : "hSid").focus(); }, 30);
+  }
+  function close(){ dim.classList.remove("show"); }
+
+  function send(){
+    var sid  = document.getElementById("hSid").value.trim();
+    var stEl = document.getElementById("hStep");
+    var step = stEl ? stEl.value : (H.steps && H.steps[0]) || "";
+    var msg  = document.getElementById("hMsg").value.trim();
+    var note = document.getElementById("hNote");
+    if (!msg){ note.className = "hmsg err"; note.textContent = "어떤 문제가 있는지 적어 주세요."; return; }
+    if (!ENDPOINT){ note.className = "hmsg err"; note.textContent = "전송 주소가 설정되지 않았습니다."; return; }
+
+    var b = document.getElementById("hSend");
+    b.disabled = true; b.textContent = "보내는 중…";
+
+    var d = new Date(), p = function(n){ return String(n).padStart(2,"0"); };
+    var body = new URLSearchParams();
+    body.append("type", "help");
+    body.append("studentId", sid || "미입력");
+    body.append("page", H.page || "");
+    body.append("step", step);
+    body.append("message", msg);
+    body.append("device", device());
+    body.append("userAgent", navigator.userAgent);
+    body.append("sentAt", d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds()));
+
+    fetch(ENDPOINT, { method:"POST", mode:"no-cors",
+      headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"}, body: body.toString() })
+    .then(function(){
+      box.innerHTML = '<div class="hdone"><b>연구자에게 전달되었습니다</b>' +
+        '<span>연구자가 확인한 뒤 연락드리겠습니다.<br>다른 화면으로 이동하지 말고 잠시 기다려 주세요.</span></div>' +
+        '<div class="hrow"><button class="hbtn go" id="hOk" type="button">확인</button></div>';
+      document.getElementById("hOk").onclick = close;
+    })
+    .catch(function(){
+      b.disabled = false; b.textContent = "보내기";
+      note.className = "hmsg err";
+      note.textContent = "전송하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 보내 주세요.";
+    });
+  }
+
+  btn.addEventListener("click", open);
+  dim.addEventListener("click", function(e){ if (e.target === dim) close(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+  // 상단바가 보이면 상단바 안으로, 숨어 있으면 오른쪽 위에 띄웁니다
+  if (H.dockTopbar){
+    var bar = document.getElementById("topbar");
+    var home = document.body;
+    var place = function(){
+      var inner = bar && bar.querySelector(".inner");
+      if (bar && !bar.hidden && inner){
+        if (btn.parentNode !== inner){ inner.appendChild(btn); btn.classList.add("inbar"); }
+      } else if (btn.parentNode !== home){
+        home.appendChild(btn); btn.classList.remove("inbar");
+      }
+    };
+    place(); setInterval(place, 400);
+  }
+  if (H.onReady) H.onReady(btn);
+})();
+</script>
+<!-- =================== 연구자에게 문의 끝 =================== -->
+
 </body>
 </html>
