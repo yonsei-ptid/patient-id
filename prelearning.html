@@ -620,24 +620,44 @@ function openChapter(i){
 function gateVideo(i){
   const v = $("#v"+i);
   let watched = 0;
+  let opened  = false;   // [수정] 이 챕터의 문항을 이미 열었는지 기억합니다
+
+  // [수정] 앞으로 넘기면 보던 위치로 되돌리고 안내합니다
+  function blockSkip(){
+    v.currentTime = watched;
+    $("#vs"+i).textContent = "앞으로 감기는 할 수 없습니다. 영상을 끝까지 보면 문항이 열립니다";
+  }
 
   v.addEventListener("timeupdate", ()=>{
-    if(v.currentTime > watched) watched = v.currentTime;
+    const t = v.currentTime;
+    // [수정] 재생 막대를 끌어 앞으로 넘긴 경우 (일부 브라우저는 seeking보다 이 신호가 먼저 옴)
+    if(CONFIG.NO_SKIP && t > watched + 3){
+      blockSkip();
+      return;
+    }
+    if(!v.seeking && t > watched) watched = t;
     if(v.duration) $("#vp"+i).style.width = (watched / v.duration * 100) + "%";
   });
 
   if(CONFIG.NO_SKIP){
     v.addEventListener("seeking", ()=>{
-      if(v.currentTime > watched + 1){
-        v.currentTime = watched;
-        $("#vs"+i).textContent = "앞으로 감기는 할 수 없습니다";
-      }
+      if(v.currentTime > watched + 3) blockSkip();
     });
   }
 
   v.addEventListener("ended", ()=>{
+    // [수정] 끝까지 보지 않고 끝으로 넘긴 경우에는 문항을 열지 않습니다
+    if(CONFIG.NO_SKIP && v.duration && watched < v.duration - 2){
+      blockSkip();
+      return;
+    }
+
     $("#vp"+i).style.width = "100%";
     $("#vs"+i).textContent = "시청 완료";
+
+    // [수정] 영상을 다시 재생해 끝까지 봐도 문항은 처음 한 번만 엽니다
+    if(opened) return;
+    opened = true;
     showQuestion(i,0);
   });
 
@@ -648,6 +668,9 @@ function gateVideo(i){
 
 /* ---------- 문항 ---------- */
 function showQuestion(ci, qi){
+  // [수정] 이미 화면에 만들어진 문항이면 다시 만들지 않습니다 (이중 안전장치)
+  if(document.getElementById(`opts_${ci}_${qi}`)) return;
+
   const q  = CHAPTERS[ci].questions[qi];
   let order = q.options.map((_,k)=>k);
   if(CONFIG.SHUFFLE) order = shuffle(order);
